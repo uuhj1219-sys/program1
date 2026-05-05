@@ -3,7 +3,11 @@ import matplotlib.pyplot as plt
 import sys
 import os
 
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+# Robust path handling: add project root to sys.path
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
 from thesis_core.model import Lorenz96
 from thesis_core.observation import ObservationOp
 from thesis_core.assimilation import Adjoint4DVar, Weak4DEnVar

@@ -3,18 +3,14 @@ import matplotlib.pyplot as plt
 import sys
 import os
 
-# Robust path handling
-current_dir = os.path.dirname(os.path.abspath(__file__))
-if current_dir not in sys.path:
-    sys.path.append(current_dir)
+# Robust path handling: add project root to sys.path
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 
-try:
-    from thesis_core.model import Lorenz96
-    from thesis_core.observation import ObservationOp
-    from thesis_core.assimilation import Adjoint4DVar, Weak4DEnVar
-except ImportError as e:
-    print(f"Import Error: {e}")
-    sys.exit(1)
+from thesis_core.model import Lorenz96
+from thesis_core.observation import ObservationOp
+from thesis_core.assimilation import Adjoint4DVar, Weak4DEnVar
 
 def run_experiment_2():
     print("Running Experiment 2: Structural Error Test...")
